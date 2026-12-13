@@ -2,7 +2,7 @@
 const m = window.MENU;
 // Si langue.js manque, le menu reste en français
 const L = window.OLA || {
-  texte: (cle) => ({ "ui.allergene": "Allergène :", "ui.tag-vege": "Végé", "ui.tag-epice": "Épicé", "ui.tag-vedette": "Vedette" }[cle] || cle),
+  texte: (cle) => ({ "ui.allergene": "Allergène :", "ui.tag-vege": "Végé", "ui.tag-epice": "Épicé", "ui.tag-vedette": "Vedette", "ui.numero": "n°" }[cle] || cle),
   menu: s => s,
   montant: n => (Number.isInteger(n) ? String(n) : n.toFixed(2).replace(".", ",")) + " $"
 };
@@ -61,9 +61,9 @@ const afficherMenu = () => {
       ${s.intro ? `<p class="intro">${echap(t(s.intro))}</p>` : ""}
       ${allergene(s.allergene)}
       ${s.plats.map(p => `
-        <div class="plat${p.image ? " avec-photo" : ""}${p.image && !p.description && !p.allergene ? " sans-desc" : ""}">
+        <div class="plat${p.image ? " avec-photo" : ""}${p.image && !p.description && !p.allergene ? " sans-desc" : ""}" id="plat-${p.numero}">
           <div class="ligne">
-            <span><span class="nom-plat">${echap(t(p.nom))}</span>${(p.tags || []).map(tag => ` <span class="tag ${echap(tag)}">${echap(etiquettes[tag] || tag)}</span>`).join("")}</span>
+            <span><span class="numero" title="${echap(L.texte("ui.numero"))} ${p.numero}">${p.numero}</span><span class="nom-plat">${echap(t(p.nom))}</span>${(p.tags || []).map(tag => ` <span class="tag ${echap(tag)}">${echap(etiquettes[tag] || tag)}</span>`).join("")}</span>
             ${prixCourt(p) ? `<span class="points"></span><span class="prix">${echap(prix(p))}</span>` : ""}
           </div>
           ${prixCourt(p) ? "" : `<p class="prix-variantes">${echap(prix(p))}</p>`}
@@ -79,3 +79,12 @@ const afficherMenu = () => {
 
 afficherMenu();
 document.addEventListener("ola:langue", afficherMenu);
+
+// Arrivée depuis une photo de la galerie (menu.html#plat-13) : le menu est généré après
+// le chargement, on descend donc nous-mêmes jusqu'au plat, qui est mis en évidence (menu.css, :target)
+const allerAuPlat = () => {
+  const cible = location.hash && document.getElementById(location.hash.slice(1));
+  if (cible) cible.scrollIntoView({ block: "center" });
+};
+allerAuPlat();
+window.addEventListener("hashchange", allerAuPlat);

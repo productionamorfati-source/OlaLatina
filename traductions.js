@@ -12,6 +12,8 @@ window.TRADUCTIONS = {
   "ui.allergene": { fr: "Allergène :", en: "Allergen:", es: "Alérgeno:" },
   "ui.avis": { fr: "À savoir", en: "Good to know", es: "Importante" },
   "ui.des": { fr: "dès", en: "from", es: "desde" },
+  "ui.numero": { fr: "n°", en: "No.", es: "n.º" },
+  "ui.voir-plat": { fr: "Voir ce plat dans le menu :", en: "See this dish on the menu:", es: "Ver este plato en el menú:" },
   "ui.tag-vege": { fr: "Végé", en: "Veggie", es: "Vegetariano" },
   "ui.tag-epice": { fr: "Épicé", en: "Spicy", es: "Picante" },
   "ui.tag-vedette": { fr: "Vedette", en: "Featured", es: "Destacado" },
@@ -92,6 +94,11 @@ window.TRADUCTIONS = {
   "galerie.comptoir": { en: "At the counter", es: "En el mostrador" },
   "galerie.cuisine-alt": { en: "In the kitchen: carrots cut by hand on the board", es: "En la cocina: zanahorias cortadas a mano en la tabla" },
   "galerie.cuisine": { en: "Homemade", es: "Hecho en casa" },
+  "galerie.plats-titre": { en: "Our dishes <em>in pictures</em>", es: "Nuestros platos <em>en fotos</em>" },
+  "galerie.plats-intro": {
+    en: "The number on each photo is the dish's number on the menu. Tap a photo to find it.",
+    es: "El número de cada foto es el número del plato en el menú. Toque una foto para encontrarlo."
+  },
 
   "contact.surtitre": { en: "Find us", es: "Encuéntrenos" },
   "contact.titre": { en: "Come <em>see us</em>", es: "Venga <em>a vernos</em>" },

@@ -25,6 +25,15 @@
 //                 ou plusieurs formats : { P: 25, G: 30 } ou { Verre: 9, Bouteille: 35 }
 //   suffixe     : texte après le prix (facultatif)
 //   tags        : facultatif, parmi "vege", "epice", "vedette"
+//
+// Numéros des plats : chaque plat reçoit automatiquement un numéro (1, 2, 3…) dans l'ordre du menu.
+// Il s'affiche devant le nom du plat (accueil et menu.html) et sur les photos de la galerie.
+// Ajouter ou déplacer un plat décale les numéros : la galerie suit toute seule, mais pensez
+// aux documents imprimés qui citeraient un numéro.
+//
+// GALERIE (en bas du fichier) : photos de plats affichées dans la section « Galerie » de l'accueil.
+//   photo : nom de la photo dans Assets/galerie, sans extension (photo.jpg, photo.webp, photo-400.webp)
+//   plat  : nom EXACT du plat dans le menu ci-dessous (sert à trouver son numéro)
 
 window.MENU = {
   restaurant: "Ola Latina",
@@ -66,7 +75,7 @@ window.MENU = {
             { nom: "Mexicain", texte: "Choix de viande : poulet ou porc. Contient de la sauce mole*." }
           ],
           allergene: "le pipián et le mole contiennent des arachides.", renvoi: "*", prix: 7 },
-        { nom: "Mini soupe au bœuf", description: "Soupe au bœuf mijotée lentement avec des légumes frais, garnie d'oignons et de coriandre. Servie avec des croustilles de maïs et un quartier de lime.", prix: 10 },
+        { nom: "Mini soupe au bœuf", image: "mini-soupe-boeuf-plongee", description: "Soupe au bœuf mijotée lentement avec des légumes frais, garnie d'oignons et de coriandre. Servie avec des croustilles de maïs et un quartier de lime.", prix: 10 },
         { nom: "Mini soupe aux fruits de mer", description: "Soupe préparée avec un mélange de crevettes, de poisson et de fruits de mer frais, garnie d'oignons et de coriandre. Servie avec un quartier de lime.", prix: 10 },
         { nom: "Maniocs frits avec chicharrón", description: "Maniocs frits et porc frit (chicharrón), salade maison et sauce tomate.", prix: 22 }
       ]
@@ -166,12 +175,11 @@ window.MENU = {
     },
     {
       titre: "Soupes-repas",
-      image: "soupe-boeuf",
       intro: "Nos soupes-repas sont servies avec deux tortillas de maïs molles, du riz blanc, des oignons, de la coriandre et un quartier de citron ou de lime.",
       plats: [
-        { nom: "Mercredi et jeudi : soupe au bœuf", description: "Rôti de palette de bœuf et légumes frais.", prix: { P: 25, G: 30 } },
-        { nom: "Vendredi : soupe au mondongo", description: "Tripes de bœuf et légumes frais.", prix: { P: 25, G: 30 } },
-        { nom: "Samedi et dimanche : soupe aux fruits de mer", description: "Crevettes, crabe et mélange de fruits de mer.", prix: { P: 28, G: 35 } }
+        { nom: "Mercredi et jeudi : soupe au bœuf", image: "soupe-boeuf-plongee", description: "Rôti de palette de bœuf et légumes frais.", prix: { P: 25, G: 30 } },
+        { nom: "Vendredi : soupe au mondongo", image: "soupe-mondongo-plongee", description: "Tripes de bœuf et légumes frais.", prix: { P: 25, G: 30 } },
+        { nom: "Samedi et dimanche : soupe aux fruits de mer", image: "soupe-fruits-de-mer-plongee", description: "Crevettes, crabe et mélange de fruits de mer.", prix: { P: 28, G: 35 } }
       ]
     },
     {
@@ -273,5 +281,35 @@ window.MENU = {
         { nom: "Salsas rouge et verte", prix: 1.5 }
       ]
     }
+  ],
+
+  // Galerie de l'accueil : anciennes photos des plats, chacune reliée à son plat (voir l'en-tête)
+  galerie: [
+    { photo: "dejeuner-ola-latina", plat: "Déjeuner gourmet Ola Latina" },
+    { photo: "chilaquiles-poulet", plat: "Chilaquiles au poulet" },
+    { photo: "nachos-steak", plat: "Nachos au steak" },
+    { photo: "tacos-al-pastor", plat: "Tacos al pastor" },
+    { photo: "assiette-mar-y-tierra", plat: "Assiette mar y tierra" },
+    { photo: "empanadas", plat: "Empanadas" },
+    { photo: "salade-crevettes", plat: "Salade aux crevettes" },
+    { photo: "chilaquiles-mar-y-tierra", plat: "Chilaquiles mar y tierra" },
+    { photo: "quesadilla-steak", plat: "Quesadilla au steak" },
+    { photo: "combo-latina", plat: "Combo Latina" },
+    { photo: "tacos-chorizo-fromage", plat: "Tacos au chorizo et fromage" },
+    { photo: "assiette-vegetarienne", plat: "Assiette végétarienne" },
+    { photo: "nachos-al-pastor", plat: "Nachos al pastor" },
+    { photo: "mini-soupe-fruits-de-mer", plat: "Mini soupe aux fruits de mer" },
+    { photo: "burrito-steak", plat: "Burrito au steak" },
+    { photo: "assiette-crevettes", plat: "Assiette de crevettes" }
   ]
 };
+
+// Numérotation automatique des plats (ne pas modifier)
+(() => {
+  let n = 0;
+  window.MENU.sections.forEach((s) => s.plats.forEach((p) => { p.numero = ++n; }));
+  const parNom = new Map(window.MENU.sections.flatMap((s) => s.plats.map((p) => [p.nom, p])));
+  window.MENU.galerie = (window.MENU.galerie || [])
+    .map((g) => ({ ...g, ref: parNom.get(g.plat) }))
+    .filter((g) => g.ref);
+})();
