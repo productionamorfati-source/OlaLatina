@@ -38,6 +38,20 @@ section h2 { line-height: 1.05; }
 .plat { break-inside: avoid; margin-bottom: 14px; }
 .ligne { display: flex; align-items: baseline; gap: 8px; font-weight: 600; }
 .ligne > span:first-child { min-width: 0; overflow-wrap: break-word; }
+/* Numéro du plat (le même que sur les photos de la galerie de l'accueil) */
+.numero {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 1.75rem; height: 1.75rem; padding: 0 .3rem; margin-right: .45rem;
+  border-radius: 999px; background: var(--green); color: #fffaf0;
+  font-family: "DM Sans", system-ui, sans-serif; font-weight: 800; font-size: .9rem; line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums; vertical-align: .12em;
+}
+/* Plat ouvert depuis une photo de la galerie (menu.html#plat-13) : mis en évidence */
+.plat { scroll-margin-top: 30vh; }
+.plat:target { background: rgba(242, 183, 5, .16); outline: 3px solid var(--gold); outline-offset: 6px; box-shadow: 0 0 0 6px rgba(242, 183, 5, .16); border-radius: 4px; animation: plat-cible 2.4s ease-out; }
+.plat:target .numero { background: var(--terracotta); }
+@keyframes plat-cible { from { background: rgba(242, 183, 5, .45); box-shadow: 0 0 0 6px rgba(242, 183, 5, .45); } }
+@media (prefers-reduced-motion: reduce) { .plat:target { animation: none; } }
 .ligne .points { flex: 1; border-bottom: 2px dotted var(--line); transform: translateY(-4px); }
 .prix { white-space: nowrap; color: var(--terracotta-dark); }
 .desc { margin: 3px 0 0; color: var(--muted); font-size: 1rem; }
@@ -48,7 +62,7 @@ section h2 { line-height: 1.05; }
 footer #note p { margin: 4px 0; }
 
 /* Photos détourées des plats */
-.plat.avec-photo { display: grid; grid-template-columns: 1fr 112px; column-gap: 16px; align-items: start; }
+.plat.avec-photo { display: grid; grid-template-columns: minmax(0, 1fr) 112px; column-gap: 16px; align-items: start; }
 /* Nom et prix sur toute la largeur ; la photo se place à côté de la description */
 .plat.avec-photo > .ligne, .plat.avec-photo > .prix-variantes { grid-column: 1 / -1; }
 .plat.avec-photo > .plat-visuel { grid-column: 2; grid-row: span 2; margin-top: 4px; }
@@ -56,7 +70,11 @@ footer #note p { margin: 4px 0; }
 .plat.sans-desc { align-items: center; }
 .plat.sans-desc > .ligne, .plat.sans-desc > .prix-variantes { grid-column: 1; }
 .plat.sans-desc > .plat-visuel { grid-row: 1 / span 3; margin-top: 0; }
-@media (max-width: 480px) { .plat.avec-photo { grid-template-columns: 1fr 84px; } }
+/* Plat sans description à côté de sa photo : le prix passe sous le nom plutôt que de couper le mot */
+.plat.sans-desc > .ligne { flex-wrap: wrap; row-gap: 2px; }
+.plat.sans-desc > .ligne > span:first-child { flex: 1 1 100%; }
+.plat.sans-desc > .ligne .points { display: none; }
+@media (max-width: 480px) { .plat.avec-photo { grid-template-columns: minmax(0, 1fr) 84px; } }
 .plat-texte { min-width: 0; }
 .plat-visuel { position: relative; aspect-ratio: 1; display: grid; place-items: center; }
 .plat-visuel picture { position: absolute; inset: 7%; display: block; }
@@ -127,7 +145,7 @@ footer a { color: inherit; }
 .menu-complet .tag.epice { background: var(--fuchsia); color: var(--white); }
 .menu-complet .plat-visuel img { filter: drop-shadow(6px 8px 6px rgba(0, 0, 0, .35)); }
 .menu-complet .plat.avec-photo { grid-template-columns: 1fr 130px; }
-@media (max-width: 480px) { .menu-complet .plat.avec-photo { grid-template-columns: 1fr 92px; } }
+@media (max-width: 480px) { .menu-complet .plat.avec-photo { grid-template-columns: minmax(0, 1fr) 92px; } }
 .menu-complet .visuel-section { width: 140px; }
 .menu-complet footer { color: var(--white); border-top: 3px solid var(--mustard); }
 .menu-complet footer #contact, .menu-complet footer .legende { opacity: .9; }

@@ -99,6 +99,7 @@ const afficherCarte = () => {
         ${s.plats.map((p) => `
           <li class="dish">
             <div class="dish-line">
+              <a class="numero" href="menu.html#plat-${p.numero}" title="${echap(L.texte('ui.numero'))} ${p.numero}">${p.numero}</a>
               <span class="dish-name">${echap(t(p.nom))}</span>
               ${(p.tags || []).map((tag) => `<span class="tag ${echap(tag)}">${echap(etiquette(tag))}</span>`).join('')}
               ${prixCourt(p) ? `<span class="dots"></span><span class="price">${echap(prix(p))}</span>` : ''}
@@ -125,6 +126,22 @@ const afficherCarte = () => {
           <span class="vitrine-nom">${echap(t(p.nom))}</span>
           <span class="vitrine-prix">${echap(des(p))}</span>
         </li>`).join('');
+  }
+
+  // Galerie : photos des plats, chacune avec le numéro du plat et un lien vers lui dans menu.html
+  const galerie = document.getElementById('galerie-plats');
+  if (galerie) {
+    galerie.innerHTML = (m.galerie || []).map((g, i) => `
+      <li class="galerie-plat${i % 3 === 1 ? ' penche-droite' : i % 3 === 2 ? ' penche-gauche' : ''}">
+        <a href="menu.html#plat-${g.ref.numero}" aria-label="${echap(L.texte('ui.voir-plat'))} ${echap(L.texte('ui.numero'))} ${g.ref.numero}, ${echap(t(g.ref.nom))}">
+          <picture>
+            <source type="image/webp" srcset="Assets/galerie/${echap(g.photo)}-400.webp 400w, Assets/galerie/${echap(g.photo)}.webp 900w" sizes="(min-width: 980px) 230px, (min-width: 600px) 30vw, 45vw">
+            <img src="Assets/galerie/${echap(g.photo)}.jpg" alt="" width="400" height="400" loading="lazy" decoding="async">
+          </picture>
+          <span class="galerie-numero" aria-hidden="true"><small>${echap(L.texte('ui.numero'))}</small>${g.ref.numero}</span>
+          <span class="galerie-nom" aria-hidden="true">${echap(t(g.ref.nom))}</span>
+        </a>
+      </li>`).join('');
   }
 
   // Sous la carte : l'offre en évidence, puis l'encadré des avis (pourboire, fermeture, taxes)

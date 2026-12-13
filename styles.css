@@ -517,6 +517,8 @@ figure.photo-frame.photo-vide figcaption { visibility: visible; color: var(--ink
   gap: 0.5rem;
 }
 .dish-name {
+  min-width: 0;
+  overflow-wrap: break-word;
   font-family: var(--font-title);
   font-weight: 900;
   font-size: clamp(1.2rem, 2.6vw, 1.45rem);
@@ -700,6 +702,107 @@ figure.photo-frame.photo-vide figcaption { visibility: visible; color: var(--ink
 
 .gallery .photo-frame:nth-child(2):has(img.missing)::before { background: var(--teal); }
 .gallery .photo-frame:nth-child(3):has(img.missing)::before { background: var(--fuchsia); }
+
+/* Photos des plats (menu-data.js, « galerie ») : polaroïds avec le numéro du plat dans le menu */
+.galerie-plats-titre {
+  margin: 4.5rem 0 0.5rem;
+  font-family: var(--font-title);
+  font-weight: 900;
+  font-size: clamp(1.7rem, 4.5vw, 2.4rem);
+  line-height: 1.1;
+  color: var(--violet);
+}
+.galerie-plats-titre em { color: var(--orange); }
+.galerie-plats-intro { max-width: 34rem; margin: 0 auto; font-size: 1.05rem; }
+.galerie-plats {
+  list-style: none;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.6rem 1rem;
+}
+@media (min-width: 600px) { .galerie-plats { grid-template-columns: repeat(3, 1fr); gap: 2.2rem 1.6rem; } }
+@media (min-width: 980px) { .galerie-plats { grid-template-columns: repeat(4, 1fr); } }
+.galerie-plat a {
+  position: relative;
+  display: block;
+  padding: 8px 8px 0;
+  background: var(--white);
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(42, 26, 18, 0.18);
+  transform: rotate(-1.5deg);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.galerie-plat.penche-droite a { transform: rotate(1.8deg); }
+.galerie-plat.penche-gauche a { transform: rotate(-0.6deg); }
+.galerie-plat a:hover, .galerie-plat a:focus-visible { transform: rotate(0) scale(1.03); box-shadow: 0 12px 26px rgba(42, 26, 18, 0.26); }
+.galerie-plat a:focus-visible { outline: 3px solid var(--violet); outline-offset: 4px; }
+.galerie-plat img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: var(--mustard);
+}
+/* Numéro : pastille ronde, chiffres DM Sans très gras (bien lisibles, « 4 » ouvert) */
+.galerie-numero {
+  position: absolute;
+  top: -12px;
+  left: -10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  border: 3px solid var(--white);
+  background: var(--fuchsia);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 1.45rem;
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+  box-shadow: 0 3px 8px rgba(42, 26, 18, 0.3);
+}
+.galerie-numero small { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 1px; }
+.galerie-plat:nth-child(3n+2) .galerie-numero { background: var(--teal); }
+.galerie-plat:nth-child(3n) .galerie-numero { background: var(--orange); }
+.galerie-nom {
+  display: block;
+  padding: 0.55rem 0.3rem 0.7rem;
+  font-family: var(--font-title);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+/* Numéro du plat devant son nom dans la carte (même numéro que dans menu.html et la galerie) */
+.dish-line .numero {
+  flex: none;
+  align-self: center;
+  min-width: 1.9rem;
+  height: 1.9rem;
+  padding: 0 0.35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--violet);
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 0.95rem;
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+  text-decoration: none;
+}
+.dish-line .numero:hover, .dish-line .numero:focus-visible { background: var(--mustard); color: var(--ink); }
 
 /* ---------- Contact ---------- */
 .contact { display: grid; }
