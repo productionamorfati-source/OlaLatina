@@ -160,3 +160,12 @@ if (menuEl && window.MENU) {
 // Année courante dans le pied de page
 const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();
+
+// Annonces temporaires (horaire des Fêtes…) : data-jusqua="AAAA-MM-JJ" = dernier jour affiché
+(() => {
+  const maintenant = new Date();
+  document.querySelectorAll('[data-jusqua]').forEach((el) => {
+    const [a, m, j] = el.dataset.jusqua.split('-').map(Number);
+    if (maintenant >= new Date(a, m - 1, j + 1)) el.hidden = true;
+  });
+})();

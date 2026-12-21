@@ -26,9 +26,9 @@
   <link rel="preload" href="Assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="Assets/logo/apple-touch-icon.png">
-  <link rel="stylesheet" href="fonts.css?v=20261213a">
-  <link rel="stylesheet" href="styles.css?v=20261213a">
-  <link rel="stylesheet" href="zoom.css?v=20261213a">
+  <link rel="stylesheet" href="fonts.css?v=20261221a">
+  <link rel="stylesheet" href="styles.css?v=20261221a">
+  <link rel="stylesheet" href="zoom.css?v=20261221a">
 </head>
 <body>
   <a href="#contenu" class="skip-link" data-i18n="accueil.evitement">Aller au contenu</a>
@@ -53,6 +53,12 @@
   </header>
 
   <main id="contenu">
+    <!-- Horaire des Fêtes : bandeau retiré automatiquement après la réouverture (script.js, data-jusqua) -->
+    <a href="#fetes" class="bandeau-fetes" data-jusqua="2027-01-15">
+      <span class="bandeau-fetes-etoile" aria-hidden="true">★</span>
+      <span data-i18n="fetes.bandeau"><strong>Horaire des Fêtes</strong> : fermé le 25 décembre, en vacances du 1<sup>er</sup> au 14 janvier</span>
+      <span class="bandeau-fetes-lien" data-i18n="fetes.voir">Voir l'horaire</span>
+    </a>
     <!-- Accueil -->
     <section id="accueil" class="hero">
       <div class="hero-text">
@@ -191,6 +197,17 @@
           <li><span data-i18n="jour.mercredi-samedi">Mercredi – Samedi</span><span data-i18n="heures.mercredi-samedi">10h – 21h</span></li>
           <li><span data-i18n="jour.dimanche">Dimanche</span><span data-i18n="heures.dimanche">10h – 18h</span></li>
         </ul>
+        <!-- Horaire des Fêtes (s'efface tout seul le 16 janvier 2027 : script.js, data-jusqua) -->
+        <div class="fetes" id="fetes" data-jusqua="2027-01-15">
+          <h3 data-i18n="fetes.titre">Horaire des <em>Fêtes</em></h3>
+          <ul class="hours hours-fetes">
+            <li><span data-i18n="fetes.jour24">Jeudi 24 décembre</span><span data-i18n="fetes.jusqua">Ouvert jusqu'à 14&nbsp;h&nbsp;30</span></li>
+            <li><span data-i18n="fetes.jour25">Vendredi 25 décembre</span><span data-i18n="heures.ferme">Fermé</span></li>
+            <li><span data-i18n="fetes.jour31">Jeudi 31 décembre</span><span data-i18n="fetes.jusqua">Ouvert jusqu'à 14&nbsp;h&nbsp;30</span></li>
+            <li><span data-i18n="fetes.janvier">Du 1<sup>er</sup> au 14 janvier</span><span data-i18n="fetes.vacances">En vacances</span></li>
+          </ul>
+          <p class="fetes-retour" data-i18n="fetes.retour">On se revoit le <strong>vendredi 15 janvier</strong>. Joyeuses Fêtes&nbsp;!</p>
+        </div>
       </div>
     </section>
 
@@ -213,11 +230,11 @@
     <p class="small">&copy; <span id="year"></span> Ola Latina. <span data-i18n="commun.droits">Tous droits réservés.</span> · <a href="politique-confidentialite.html" data-i18n="commun.confidentialite">Politique de confidentialité</a> · <a href="conditions-utilisation.html" data-i18n="commun.conditions">Conditions d'utilisation</a></p>
   </footer>
 
-  <script src="traductions.js?v=20261213a" charset="utf-8"></script>
-  <script src="menu-traductions.js?v=20261213a" charset="utf-8"></script>
-  <script src="langue.js?v=20261213a"></script>
-  <script src="menu-data.js?v=20261213a" charset="utf-8"></script>
-  <script src="script.js?v=20261213a"></script>
-  <script src="zoom.js?v=20261213a"></script>
+  <script src="traductions.js?v=20261221a" charset="utf-8"></script>
+  <script src="menu-traductions.js?v=20261221a" charset="utf-8"></script>
+  <script src="langue.js?v=20261221a"></script>
+  <script src="menu-data.js?v=20261221a" charset="utf-8"></script>
+  <script src="script.js?v=20261221a"></script>
+  <script src="zoom.js?v=20261221a"></script>
 </body>
 </html>
