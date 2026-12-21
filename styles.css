@@ -928,3 +928,58 @@ figure.photo-frame.photo-vide figcaption { visibility: visible; color: var(--ink
   .btn { transition: none; }
   .btn:hover, .btn:active { transform: none; }
 }
+
+/* ---------- Horaire des Fêtes (temporaire, caché après data-jusqua) ---------- */
+.bandeau-fetes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem 0.9rem;
+  padding: 0.7rem var(--gutter-r) 0.7rem var(--gutter-l);
+  background: var(--violet);
+  color: var(--white);
+  text-align: center;
+  text-decoration: none;
+  font-size: 0.98rem;
+  line-height: 1.4;
+}
+.bandeau-fetes[hidden], .fetes[hidden] { display: none; }
+.bandeau-fetes strong { color: var(--mustard); }
+.bandeau-fetes-etoile { color: var(--mustard); font-size: 1.1em; }
+.bandeau-fetes-lien {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.bandeau-fetes:hover .bandeau-fetes-lien { color: var(--mustard); }
+.bandeau-fetes:focus-visible { outline-color: var(--mustard); outline-offset: -4px; }
+
+.fetes {
+  margin-top: 2.2rem;
+  padding: 1.4rem 1.4rem 1.2rem;
+  background: var(--violet);
+  border: 3px solid var(--mustard);
+  border-radius: var(--radius);
+  box-shadow: 6px 6px 0 var(--ink);
+  scroll-margin-top: calc(var(--header-h) + 1rem);
+}
+.fetes h3 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 1.6rem;
+  color: var(--white);
+}
+.fetes h3 em { color: var(--mustard); }
+.hours-fetes { margin-top: 0.4rem; }
+.hours-fetes li { padding: 0.6rem 0; border-bottom-color: rgba(242, 183, 5, 0.55); }
+.hours-fetes li span:last-child { text-align: right; flex-shrink: 0; }
+.hours-fetes li span:first-child { min-width: 0; }
+.fetes sup, .bandeau-fetes sup { font-size: 0.65em; line-height: 0; }
+@media (max-width: 420px) {
+  .fetes { padding: 1.2rem 1rem 1rem; }
+  .hours-fetes li { font-size: 0.95rem; }
+}
+.fetes-retour { margin: 1rem 0 0; font-weight: 500; }
+.fetes-retour strong { color: var(--mustard); }
